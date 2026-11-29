@@ -267,18 +267,6 @@ def _const_sse(s):
     return v if v > 0.0 else 0.0
 
 
-def _lin_sse(s):
-    n2, st, stt, sy, sty, syy = s
-    if n2 < 2:
-        return _const_sse(s)
-    den = n2 * stt - st * st
-    if abs(den) < 1e-12:
-        return _const_sse(s)
-    b = (n2 * sty - st * sy) / den
-    a = (sy - b * st) / n2
-    v = syy - a * sy - b * sty
-    return v if v > 0.0 else 0.0
-
 
 def _fit_models(ts, ys):
     """Best anchored flat-then-linear (rise) and flat-then-flat (step)
